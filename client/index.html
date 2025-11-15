@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTTP caching - no-cache</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f9fafb;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+      h1 {
+        font-size: 1.3rem;
+        color: #333;
+        margin-top: 10px;
+      }
+      button {
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: none;
+        font-size: 15px;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        transition: 0.2s ease;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <button id="fetchProducts">Fetch Products List</button>
+      <button id="fetchProduct1">Fetch Product 1 Details</button>
+    </div>
+
+    <h1>Check the Network tab in DevTools.</h1>
+
+    <script>
+      const fetchProductList = async () => {
+        const response = await fetch('http://localhost:8080/products');
+      };
+
+      const fetchProductDetails = async (productId) => {
+        const response = await fetch(
+          `http://localhost:8080/products/${productId}`
+        );
+      };
+
+      document
+        .getElementById('fetchProducts')
+        .addEventListener('click', fetchProductList);
+      document
+        .getElementById('fetchProduct1')
+        .addEventListener('click', () => fetchProductDetails(1));
+    </script>
+  </body>
+</html>
